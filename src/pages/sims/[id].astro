@@ -1,4 +1,5 @@
 ---
+import { u } from '../../lib/url';
 import Base from '../../layouts/Base.astro';
 import { getCollection } from 'astro:content';
 import { getPosts } from '../../lib/content';
@@ -19,6 +20,6 @@ const open = canAccess(s.data.access);
     : <div class="callout pro"><strong>PRO simulation.</strong> Subscriptions are coming soon.</div>}
   {related.length > 0 && <>
     <h2>Read the related posts</h2>
-    <ul>{related.map((p) => <li><a href={`/blog/${p.id}/`}>{p.data.title}</a></li>)}</ul>
+    <ul>{related.map((p) => <li><a href={u(`/blog/${p.id}/`)}>{p.data.title}</a></li>)}</ul>
   </>}
 </Base>

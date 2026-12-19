@@ -1,4 +1,5 @@
 ---
+import { u } from '../lib/url';
 import Base from '../layouts/Base.astro';
 import PostCard from '../components/PostCard.astro';
 import { getSections, getPosts } from '../lib/content';
@@ -10,12 +11,12 @@ const title = Object.fromEntries(sections.map((s) => [s.id, s.data.title]));
   <section class="hero">
     <h1>Become industry-ready.<br />Learn it, then <em>simulate</em> it.</h1>
     <p class="lead">Practical lessons from real industry experience in networking, AI, robotics and engineering, with interactive simulations you can run in your browser.</p>
-    <p><a class="btn" href="/blog/">Read the blog</a> <a class="btn ghost" href="/mentoring/">Book mentoring</a></p>
+    <p><a class="btn" href={u("/blog/")}>Read the blog</a> <a class="btn ghost" href={u("/mentoring/")}>Book mentoring</a></p>
   </section>
   <h2>Sections</h2>
   <div class="grid">
     {sections.map((s) => (
-      <a class="card" href={`/sections/${s.id}/`}><h3>{s.data.icon} {s.data.title}</h3><p>{s.data.description}</p></a>
+      <a class="card" href={u(`/sections/${s.id}/`)}><h3>{s.data.icon} {s.data.title}</h3><p>{s.data.description}</p></a>
     ))}
   </div>
   <h2>Latest posts</h2>

@@ -1,8 +1,9 @@
 ---
+import { u } from '../lib/url';
 import { fmtDate } from '../lib/content';
 const { post, sectionTitle } = Astro.props;
 ---
-<a class="card" href={`/blog/${post.id}/`}>
+<a class="card" href={u(`/blog/${post.id}/`)}>
   <div>
     {sectionTitle && <span class="badge">{sectionTitle}</span>}
     {post.data.simulation && <span class="badge sim">▶ Simulation</span>}

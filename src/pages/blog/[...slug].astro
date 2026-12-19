@@ -1,4 +1,5 @@
 ---
+import { u } from '../../lib/url';
 import Base from '../../layouts/Base.astro';
 import Giscus from '../../components/Giscus.astro';
 import { getCollection, getEntry, render } from 'astro:content';
@@ -17,17 +18,17 @@ const simOpen = sim ? canAccess(sim.data.access) : false;
 ---
 <Base title={post.data.title} description={post.data.description}>
   <article class="prose">
-    <p class="meta"><a href={`/sections/${post.data.section}/`}>{section?.data.title}</a> · {fmtDate(post.data.date)}</p>
+    <p class="meta"><a href={u(`/sections/${post.data.section}/`)}>{section?.data.title}</a> · {fmtDate(post.data.date)}</p>
     <h1>{post.data.title}</h1>
-    {author && <p class="author"><span class="avatar">{author.data.name[0]}</span><span><a href={`/authors/${author.id}/`}>{author.data.name}</a><br /><span class="meta">{author.data.role}</span></span></p>}
+    {author && <p class="author"><span class="avatar">{author.data.name[0]}</span><span><a href={u(`/authors/${author.id}/`)}>{author.data.name}</a><br /><span class="meta">{author.data.role}</span></span></p>}
     {open ? <Content /> : (
-      <div class="callout pro"><strong>PRO article.</strong> Subscriptions are coming soon. <a href="/community/">Join the community</a> to hear when they open.</div>
+      <div class="callout pro"><strong>PRO article.</strong> Subscriptions are coming soon. <a href={u("/community/")}>Join the community</a> to hear when they open.</div>
     )}
     {sim && (
       <div class="callout">
         <strong>▶ Try it: {sim.data.title}</strong>
         <p>{sim.data.description}</p>
-        {simOpen ? <a class="btn" href={`/sims/${sim.id}/`}>Open simulation</a> : <span class="badge pro">PRO simulation, coming soon</span>}
+        {simOpen ? <a class="btn" href={u(`/sims/${sim.id}/`)}>Open simulation</a> : <span class="badge pro">PRO simulation, coming soon</span>}
       </div>
     )}
     <Giscus />
