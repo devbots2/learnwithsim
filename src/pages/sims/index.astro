@@ -1,0 +1,12 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+const sims = await getCollection('sims');
+---
+<Base title="Simulations">
+  <h1>Simulations</h1>
+  <p class="lead">Interactive, browser-based labs. Free ones run instantly; PRO ones will arrive with subscriptions.</p>
+  <div class="grid">{sims.map((x) => (
+    <a class="card" href={`/sims/${x.id}/`}><span class="badge sim">▶ Simulation</span>{x.data.access === 'pro' && <span class="badge pro">PRO</span>}<h3>{x.data.title}</h3><p>{x.data.description}</p></a>
+  ))}</div>
+</Base>

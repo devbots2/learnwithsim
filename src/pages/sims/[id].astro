@@ -1,0 +1,24 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+import { getPosts } from '../../lib/content';
+import { canAccess, simUrl } from '../../lib/access';
+export async function getStaticPaths() {
+  const sims = await getCollection('sims');
+  const posts = await getPosts();
+  return sims.map((s) => ({ params: { id: s.id }, props: { s, related: posts.filter((p) => p.data.simulation === s.id) } }));
+}
+const { s, related } = Astro.props;
+const open = canAccess(s.data.access);
+---
+<Base title={s.data.title} description={s.data.description}>
+  <h1>{s.data.title}</h1>
+  <p class="lead">{s.data.description}</p>
+  {open
+    ? <iframe class="sim" src={simUrl(s.id, s.data.access)} height={s.data.height} title={s.data.title} loading="lazy"></iframe>
+    : <div class="callout pro"><strong>PRO simulation.</strong> Subscriptions are coming soon.</div>}
+  {related.length > 0 && <>
+    <h2>Read the related posts</h2>
+    <ul>{related.map((p) => <li><a href={`/blog/${p.id}/`}>{p.data.title}</a></li>)}</ul>
+  </>}
+</Base>

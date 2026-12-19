@@ -1,0 +1,35 @@
+---
+import Base from '../../layouts/Base.astro';
+import Giscus from '../../components/Giscus.astro';
+import { getCollection, getEntry, render } from 'astro:content';
+import { getPosts, fmtDate } from '../../lib/content';
+import { canAccess, simUrl } from '../../lib/access';
+export async function getStaticPaths() {
+  return (await getPosts()).map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+const { post } = Astro.props;
+const { Content } = await render(post);
+const author = await getEntry('authors', post.data.author);
+const section = await getEntry('sections', post.data.section);
+const sim = post.data.simulation ? await getEntry('sims', post.data.simulation) : undefined;
+const open = canAccess(post.data.access);
+const simOpen = sim ? canAccess(sim.data.access) : false;
+---
+<Base title={post.data.title} description={post.data.description}>
+  <article class="prose">
+    <p class="meta"><a href={`/sections/${post.data.section}/`}>{section?.data.title}</a> · {fmtDate(post.data.date)}</p>
+    <h1>{post.data.title}</h1>
+    {author && <p class="author"><span class="avatar">{author.data.name[0]}</span><span><a href={`/authors/${author.id}/`}>{author.data.name}</a><br /><span class="meta">{author.data.role}</span></span></p>}
+    {open ? <Content /> : (
+      <div class="callout pro"><strong>PRO article.</strong> Subscriptions are coming soon. <a href="/community/">Join the community</a> to hear when they open.</div>
+    )}
+    {sim && (
+      <div class="callout">
+        <strong>▶ Try it: {sim.data.title}</strong>
+        <p>{sim.data.description}</p>
+        {simOpen ? <a class="btn" href={`/sims/${sim.id}/`}>Open simulation</a> : <span class="badge pro">PRO simulation, coming soon</span>}
+      </div>
+    )}
+    <Giscus />
+  </article>
+</Base>

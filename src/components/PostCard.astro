@@ -1,0 +1,14 @@
+---
+import { fmtDate } from '../lib/content';
+const { post, sectionTitle } = Astro.props;
+---
+<a class="card" href={`/blog/${post.id}/`}>
+  <div>
+    {sectionTitle && <span class="badge">{sectionTitle}</span>}
+    {post.data.simulation && <span class="badge sim">▶ Simulation</span>}
+    {post.data.access === 'pro' && <span class="badge pro">PRO</span>}
+  </div>
+  <h3>{post.data.title}</h3>
+  <p>{post.data.description}</p>
+  <p class="meta" style="margin-top:10px">{fmtDate(post.data.date)}</p>
+</a>

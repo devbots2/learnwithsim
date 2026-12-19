@@ -1,0 +1,13 @@
+---
+import Base from '../../layouts/Base.astro';
+import PostCard from '../../components/PostCard.astro';
+import { getSections, getPosts } from '../../lib/content';
+const sections = await getSections();
+const posts = await getPosts();
+const title = Object.fromEntries(sections.map((s) => [s.id, s.data.title]));
+---
+<Base title="Blog">
+  <h1>Blog</h1>
+  <p>{sections.map((s) => <a class="badge" href={`/sections/${s.id}/`}>{s.data.icon} {s.data.title}</a>)}</p>
+  <div class="grid">{posts.map((p) => <PostCard post={p} sectionTitle={title[p.data.section]} />)}</div>
+</Base>

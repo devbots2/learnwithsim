@@ -1,0 +1,17 @@
+---
+import Base from '../layouts/Base.astro';
+// Set PUBLIC_BOOKING_URL (Cal.com / Calendly link) in .env or the deploy workflow.
+const booking = import.meta.env.PUBLIC_BOOKING_URL;
+---
+<Base title="Mentoring">
+  <h1>Mentoring for students and graduates</h1>
+  <p class="lead">One-to-one sessions to help you become industry-ready.</p>
+  <div class="grid">
+    <div class="card"><h3>Career roadmap</h3><p>What employers actually look for, and a plan to get there.</p></div>
+    <div class="card"><h3>Technical skills</h3><p>Networking, AI, robotics and engineering fundamentals, learned by doing.</p></div>
+    <div class="card"><h3>CV and interview prep</h3><p>Portfolio projects, CV review and mock interviews.</p></div>
+  </div>
+  {booking
+    ? <p><a class="btn" href={booking}>Book a session</a></p>
+    : <div class="callout">Booking link not configured yet. Set <code>PUBLIC_BOOKING_URL</code> (see docs/mentoring.md).</div>}
+</Base>

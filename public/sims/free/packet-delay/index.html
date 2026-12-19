@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Packet Delay Lab</title>
+<style>
+body{margin:0;padding:16px;font:15px system-ui,sans-serif;background:#fff;color:#111}
+label{display:block;margin:10px 0 2px;font-weight:600}input[type=range]{width:100%}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:0 24px}
+.bar{display:flex;height:34px;border-radius:6px;overflow:hidden;margin:16px 0 6px;border:1px solid #ccc}
+.bar div{display:grid;place-items:center;color:#fff;font-size:12px;white-space:nowrap;overflow:hidden}
+table{border-collapse:collapse;width:100%}td{padding:4px 8px;border-bottom:1px solid #eee}
+.n{text-align:right;font-variant-numeric:tabular-nums}
+</style></head><body>
+<h2 style="margin:0 0 8px">Packet Delay Lab</h2>
+<div class="row">
+<div><label>Packet size: <span id="vs"></span> bytes</label><input id="s" type="range" min="64" max="9000" value="1500"></div>
+<div><label>Bandwidth: <span id="vb"></span> Mbps</label><input id="b" type="range" min="1" max="10000" value="100"></div>
+<div><label>Distance: <span id="vd"></span> km</label><input id="d" type="range" min="1" max="20000" value="2000"></div>
+<div><label>Hops: <span id="vh"></span></label><input id="h" type="range" min="1" max="30" value="8"></div>
+<div><label>Queuing per hop: <span id="vq"></span> ms</label><input id="q" type="range" min="0" max="20" step="0.1" value="1"></div>
+<div><label>Processing per hop: <span id="vp"></span> ms</label><input id="p" type="range" min="0" max="5" step="0.05" value="0.1"></div>
+</div>
+<div class="bar" id="bar"></div>
+<table id="t"></table>
+<p style="color:#555;font-size:13px">Propagation uses 2×10⁸ m/s (light in fibre). Transmission is paid on every hop (store-and-forward).</p>
+<script>
+const $=id=>document.getElementById(id);
+const parts=[["Transmission","#2563eb"],["Propagation","#16a34a"],["Queuing","#d97706"],["Processing","#7c3aed"]];
+function run(){
+  const s=+$("s").value,b=+$("b").value,d=+$("d").value,h=+$("h").value,q=+$("q").value,p=+$("p").value;
+  $("vs").textContent=s;$("vb").textContent=b;$("vd").textContent=d;$("vh").textContent=h;$("vq").textContent=q;$("vp").textContent=p;
+  const tx=(s*8)/(b*1e6)*1000*h;          // ms, per hop
+  const pr=(d*1000)/2e8*1000;             // ms
+  const v=[tx,pr,q*h,p*h],tot=v.reduce((a,c)=>a+c,0);
+  $("bar").innerHTML=v.map((x,i)=>`<div style="width:${x/tot*100}%;background:${parts[i][1]}">${x/tot>.12?parts[i][0]:""}</div>`).join("");
+  $("t").innerHTML=v.map((x,i)=>`<tr><td style="color:${parts[i][1]}">■ ${parts[i][0]}</td><td class=n>${x.toFixed(3)} ms</td><td class=n>${(x/tot*100).toFixed(1)}%</td></tr>`).join("")+`<tr><td><b>Total one-way</b></td><td class=n><b>${tot.toFixed(3)} ms</b></td><td></td></tr>`;
+}
+document.querySelectorAll("input").forEach(i=>i.addEventListener("input",run));run();
+</script></body></html>

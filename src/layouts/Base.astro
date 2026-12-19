@@ -1,0 +1,29 @@
+---
+import '../styles/global.css';
+interface Props { title?: string; description?: string }
+const { title, description = 'Learn networking, AI, robotics and engineering through real industry experience and interactive simulations.' } = Astro.props;
+const full = title ? `${title} | LearnWithSim` : 'LearnWithSim';
+const nav = [
+  ['/blog/', 'Blog'], ['/sims/', 'Simulations'], ['/mentoring/', 'Mentoring'],
+  ['/community/', 'Community'], ['/about/', 'About'],
+];
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>{full}</title>
+  <meta name="description" content={description} />
+  <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🧪</text></svg>" />
+</head>
+<body>
+  <header class="site"><div class="wrap">
+    <a class="brand" href="/">Learn<span>With</span>Sim</a>
+    <nav class="main">{nav.map(([href, label]) => <a href={href}>{label}</a>)}</nav>
+  </div></header>
+  <main><div class="wrap"><slot /></div></main>
+  <footer><div class="wrap">© {new Date().getFullYear()} LearnWithSim · Learn by building and simulating.</div></footer>
+</body>
+</html>

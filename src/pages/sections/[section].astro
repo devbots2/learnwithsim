@@ -1,0 +1,28 @@
+---
+import Base from '../../layouts/Base.astro';
+import PostCard from '../../components/PostCard.astro';
+import { getCollection } from 'astro:content';
+import { getSections, getPosts } from '../../lib/content';
+export async function getStaticPaths() {
+  const sections = await getSections();
+  const posts = await getPosts();
+  const sims = await getCollection('sims');
+  return sections.map((s) => ({
+    params: { section: s.id },
+    props: { s, posts: posts.filter((p) => p.data.section === s.id), sims: sims.filter((x) => x.data.section === s.id) },
+  }));
+}
+const { s, posts, sims } = Astro.props;
+---
+<Base title={s.data.title} description={s.data.description}>
+  <h1>{s.data.icon} {s.data.title}</h1>
+  <p class="lead">{s.data.description}</p>
+  {sims.length > 0 && <>
+    <h2>Simulations</h2>
+    <div class="grid">{sims.map((x) => (
+      <a class="card" href={`/sims/${x.id}/`}><span class="badge sim">▶ Simulation</span>{x.data.access === 'pro' && <span class="badge pro">PRO</span>}<h3>{x.data.title}</h3><p>{x.data.description}</p></a>
+    ))}</div>
+  </>}
+  <h2>Posts</h2>
+  {posts.length ? <div class="grid">{posts.map((p) => <PostCard post={p} />)}</div> : <p class="meta">No posts yet.</p>}
+</Base>

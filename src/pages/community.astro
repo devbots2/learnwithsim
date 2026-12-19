@@ -1,0 +1,11 @@
+---
+import Base from '../layouts/Base.astro';
+const url = import.meta.env.PUBLIC_COMMUNITY_URL;
+---
+<Base title="Community">
+  <h1>Community</h1>
+  <p class="lead">Ask questions, share projects and learn together. Every post also has its own discussion thread.</p>
+  {url
+    ? <p><a class="btn" href={url}>Join the discussion</a></p>
+    : <div class="callout">Community link not configured yet. Set <code>PUBLIC_COMMUNITY_URL</code> (see docs/community.md).</div>}
+</Base>
